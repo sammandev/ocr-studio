@@ -60,3 +60,39 @@ test('toggle switches themes, persists across reloads, and labels itself', async
   await page.reload()
   await expect(page.getByRole('button', { name: 'Switch to dark mode' })).toBeVisible()
 })
+
+function luminance(rgb: string) {
+  const [r, g, b] = rgb.match(/\d+/g)!.map(Number).map(v => {
+    const c = v / 255
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+test('body text contrast is at least 4.5 in both themes', async ({ page }) => {
+  await page.goto('/')
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate(t => {
+      if (t === 'dark') document.documentElement.dataset.theme = 'dark'
+      else delete document.documentElement.dataset.theme
+    }, theme)
+    const [ink, bg] = await page.evaluate(() => [
+      getComputedStyle(document.documentElement).color,
+      getComputedStyle(document.documentElement).backgroundColor,
+    ])
+    const ratio = (Math.max(luminance(ink), luminance(bg)) + 0.05) / (Math.min(luminance(ink), luminance(bg)) + 0.05)
+    expect(ratio, `${theme} theme contrast ${ratio.toFixed(2)}`).toBeGreaterThanOrEqual(4.5)
+  }
+})
+
+test('pine text and dialogs stay readable in dark mode', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark' })
+  // buttons transition color over .15s, so poll until the flip lands
+  await expect.poll(async () =>
+    page.locator('.sample').evaluate(el => getComputedStyle(el).color)
+  ).not.toBe('rgb(22, 70, 61)')
+  await page.getByRole('button', { name: 'Help' }).click()
+  const dialogBg = await page.locator('dialog[open]').evaluate(el => getComputedStyle(el).backgroundColor)
+  expect(dialogBg).not.toBe('rgb(255, 255, 255)')
+})

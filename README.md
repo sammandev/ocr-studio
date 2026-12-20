@@ -41,6 +41,9 @@ After `npm run models` and `npm run build`, sign in with `npx cf@1.2.0 auth logi
 
 ## Extract and review
 
+The moon button in the header switches between light and dark themes. The
+choice stays in this browser only.
+
 1. Drop images, click **Choose images** or **Try a sample**, then **Start
    extraction**. Keep the tab open. Use **Pause** and **Resume** to stop
    between images. After cancellation, select an image to **Retry** it.
