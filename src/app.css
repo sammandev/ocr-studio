@@ -7,15 +7,60 @@
 
 :root {
   font-family: 'DM Sans', system-ui, sans-serif;
-  color: #1d2928;
-  background: #faf9f6;
+  color: var(--ink);
+  background: var(--bg);
   --pine: #16463d;
   --accent: #ec572c;
+  --bg: #faf9f6;
+  --ink: #1d2928;
+  --surface: white;
+  --surface-2: #fffefa;
   --rule: #e2e3dc;
+  --input-border: #d4d9d2;
   --muted: #616c68;
   --wash: #edf4f0;
-  --dots: radial-gradient(#dce1d9 0.85px, transparent 1px) center / 17px 17px;
+  --dot: #dce1d9;
+  --dash: #b3bfb6;
+  --hover: #f2f3ee;
+  --kbd: #faf9f6;
+  --alert-ink: #933b1e;
+  --alert-bg: #fff0e6;
+  --warn: #ac421d;
+  --backdrop: #14292066;
+  --stage: #f6f6f1;
+  --row-line: #efefe9;
+  --check: #286751;
+  --poly-fill: #16463d0a;
+  --poly-stroke: #28675199;
+  --shadow: 0 2px 4px #26362905, 0 8px 22px #27382c04;
+  --header-bg: #fffefa;
+  --dots: radial-gradient(var(--dot) 0.85px, transparent 1px) center / 17px 17px;
   -webkit-font-smoothing: antialiased;
+}
+:root[data-theme="dark"] {
+  --bg: #101a17;
+  --ink: #e3eae6;
+  --surface: #182420;
+  --surface-2: #142019;
+  --rule: #27352f;
+  --input-border: #33443c;
+  --muted: #93a59d;
+  --wash: #1e2e28;
+  --dot: #1e2b26;
+  --dash: #3a4c44;
+  --hover: #21302a;
+  --kbd: #1c2924;
+  --alert-ink: #f0a684;
+  --alert-bg: #38211a;
+  --warn: #e08850;
+  --backdrop: #00000099;
+  --stage: #121d19;
+  --row-line: #202d27;
+  --check: #57b98f;
+  --poly-fill: #57b98f14;
+  --poly-stroke: #57b98f99;
+  --shadow: 0 2px 4px #00000040, 0 8px 22px #00000059;
+  --header-bg: #142019;
 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p, pre { margin: 0 }
@@ -24,7 +69,7 @@ h2 { font-size: 18px; letter-spacing: -.035em }
 h3 { font-size: 15px; font-weight: 680; letter-spacing: -.015em }
 p { color: var(--muted); line-height: 1.5 }
 svg { flex: none }
-button, textarea, select { color: inherit; font: inherit; background: white; border: 1px solid #d4d9d2; border-radius: 9px }
+button, textarea, select { color: inherit; font: inherit; background: var(--surface); border: 1px solid var(--input-border); border-radius: 9px }
 button, select { cursor: pointer; font-size: 14px; font-weight: 620 }
 button {
   display: inline-flex;
@@ -35,7 +80,7 @@ button {
   padding: 8px 14px;
   transition: background .15s, color .15s, transform .12s, box-shadow .12s;
 }
-button:hover:not(:disabled) { background: #f2f3ee; transform: translateY(-1px) }
+button:hover:not(:disabled) { background: var(--hover); transform: translateY(-1px) }
 button:active:not(:disabled) { transform: translateY(1px) scale(.98) }
 button.file:active:not(:disabled) { transform: none }
 button:disabled { opacity: .5; cursor: default }
@@ -52,15 +97,15 @@ header {
   height: 76px;
   padding: 0 clamp(24px, 4vw, 80px);
   border-bottom: 1px solid var(--rule);
-  background: #fffefa;
+  background: var(--header-bg);
 }
 .brand, .utility, .utility span, .actions, .notes p { display: flex; align-items: center; gap: 9px }
 .brand { font-weight: 780; font-size: 23px; letter-spacing: -.05em }
 .utility { gap: 22px; font-size: 14px }
-.utility span { color: var(--pine); font-weight: 550; padding-right: 24px; border-right: 1px solid #d9ddd7 }
+.utility span { color: var(--pine); font-weight: 550; padding-right: 24px; border-right: 1px solid var(--rule) }
 .utility button { padding-inline: 6px }
 dialog { width: min(480px, 94%); border: 1px solid var(--rule); border-radius: 18px; padding: 24px; color: inherit }
-dialog::backdrop { background: #14292066 }
+dialog::backdrop { background: var(--backdrop) }
 dialog h2 { font-size: 23px }
 dialog h3 { margin-top: 18px }
 dialog p { margin-top: 6px; font-size: 15px }
@@ -82,9 +127,9 @@ dialog p { margin-top: 6px; font-size: 15px }
   margin: 32px 0 22px;
 }
 .drop, aside, .detail {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--rule);
-  box-shadow: 0 2px 4px #26362905, 0 8px 22px #27382c04;
+  box-shadow: var(--shadow);
 }
 .drop::before, .drop::after {
   content: '';
@@ -98,7 +143,7 @@ dialog p { margin-top: 6px; font-size: 15px }
   background: var(--dots);
   mask-image: radial-gradient(closest-side, transparent 26%, #0009 100%);
 }
-.drop::after { border: 1.5px dashed #b3bfb6 }
+.drop::after { border: 1.5px dashed var(--dash) }
 .drop.dragging { background: var(--wash) }
 .drop.dragging::after { border-color: var(--pine) }
 .illustration { width: clamp(220px, 28vh, 274px); margin-bottom: 7px }
@@ -111,13 +156,13 @@ dialog p { margin-top: 6px; font-size: 15px }
 .import-actions > button:not(.choose) { font-size: 16px; padding-inline: 20px; color: var(--pine) }
 .paste-hint { white-space: nowrap }
 .drop .paste-hint { margin-top: 16px }
-kbd { padding: 2px 5px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; background: #faf9f6; font-size: 12px }
+kbd { padding: 2px 5px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; background: var(--kbd); font-size: 12px }
 .sample { margin-top: 4px; color: var(--pine) }
 .sample svg { transition: transform .15s }
 .sample:hover:not(:disabled) svg { transform: translateX(3px) }
 .notes { gap: 18px }
 .notes p { font-size: 14px; letter-spacing: -.012em }
-.notes svg { color: #586e65 }
+.notes svg { color: var(--muted) }
 
 /* Batch controls */
 .workspace.batch { margin-top: 36px }
@@ -129,7 +174,7 @@ kbd { padding: 2px 5px; border: 1px solid var(--rule); border-bottom-width: 2px;
 progress { appearance: none; width: 115px; height: 6px; margin-right: 8px; vertical-align: middle }
 progress::-webkit-progress-bar { background: var(--rule); border-radius: 4px }
 progress::-webkit-progress-value { background: var(--pine); border-radius: 4px; transition: width .3s ease }
-[role=alert] { color: #933b1e; background: #fff0e6; padding: 12px; margin: 10px 0; border-radius: 10px; overflow-wrap: anywhere }
+[role=alert] { color: var(--alert-ink); background: var(--alert-bg); padding: 12px; margin: 10px 0; border-radius: 10px; overflow-wrap: anywhere }
 .panels { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 18px }
 aside, .detail { overflow: hidden; border-radius: 16px }
 .files-head, .detail-head { padding: 0 17px; min-height: 62px; border-bottom: 1px solid var(--rule) }
@@ -143,17 +188,17 @@ select { font-size: 13px; min-height: 34px; padding: 4px 8px; font-weight: 520; 
   justify-content: flex-start;
   text-align: left;
   border: 0;
-  border-bottom: 1px solid #efefe9;
+  border-bottom: 1px solid var(--row-line);
   border-radius: 0;
   gap: 11px;
 }
-.file canvas { width: 42px; height: 42px; flex: none; border: 1px solid var(--rule); background: #faf9f6; border-radius: 6px }
+.file canvas { width: 42px; height: 42px; flex: none; border: 1px solid var(--rule); background: var(--stage); border-radius: 6px }
 .file span, .review > div { min-width: 0 }
 .file strong, .detail-head h2 { display: block; font-weight: 660; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
 .file small { display: block; margin-top: 3px; font-size: 12px }
 .file[aria-current=true], .raw button[aria-pressed=true] { background: var(--wash); box-shadow: inset 3px 0 var(--pine) }
 .file:focus-visible, .raw button:focus-visible { outline-offset: -3px }
-.warning { color: #ac421d }
+.warning { color: var(--warn) }
 .no-files, .placeholder { text-align: center; align-self: center; padding: 20px; font-size: 14px }
 
 /* Result actions */
@@ -200,7 +245,7 @@ dialog textarea { margin-block: 16px }
   min-height: 300px;
   flex: 1;
   padding: 12px;
-  background: var(--dots), #f6f6f1;
+  background: var(--dots), var(--stage);
   border: 1px solid var(--rule);
   border-radius: 10px;
   text-align: center;
@@ -208,13 +253,13 @@ dialog textarea { margin-block: 16px }
 .image { position: relative; min-width: 0 }
 .image img { display: block; width: 100%; max-height: 65vh; object-fit: contain; image-orientation: from-image }
 .image svg { position: absolute; inset: 0; width: 100%; height: 100% }
-polygon { fill: #16463d0a; stroke: #28675199; stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer }
+polygon { fill: var(--poly-fill); stroke: var(--poly-stroke); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer }
 polygon.uncertain { stroke: var(--accent); stroke-dasharray: 3 2 }
 polygon.selected, polygon:hover { fill: #ff854030; stroke: var(--accent); stroke-width: 2 }
 .raw { margin-bottom: 19px; max-height: 190px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 9px }
 .raw p { padding: 12px; font-size: 14px }
 .raw button { width: 100%; font-size: 15px; text-align: left; font-weight: 470; justify-content: space-between; border: none; border-radius: 0; overflow-wrap: anywhere }
-.raw button + button { border-top: 1px solid #efefe9 }
+.raw button + button { border-top: 1px solid var(--row-line) }
 .raw small { flex: none; font-size: 12px }
 textarea, pre { display: block; width: 100%; resize: vertical; line-height: 1.5; padding: 12px; font-size: 16px }
 pre { overflow-wrap: anywhere; white-space: pre-wrap; background: var(--wash); margin-bottom: 8px; border-radius: 8px; font-family: inherit }
@@ -310,7 +355,7 @@ button.file:hover:not(:disabled) { transform: translateY(-1px) }
   display: inline-block;
   vertical-align: -1px;
   margin-right: 3px;
-  color: #286751;
+  color: var(--check);
   animation: pop .35s ease-out;
 }
 @keyframes pop {
@@ -319,7 +364,7 @@ button.file:hover:not(:disabled) { transform: translateY(-1px) }
   100% { transform: scale(1) }
 }
 .file.processing {
-  background: linear-gradient(100deg, var(--wash) 30%, white 45%, var(--wash) 60%);
+  background: linear-gradient(100deg, var(--wash) 30%, var(--surface) 45%, var(--wash) 60%);
   background-size: 250% 100%;
   animation: shimmer 1.6s linear infinite;
 }

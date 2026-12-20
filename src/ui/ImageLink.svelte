@@ -75,7 +75,7 @@
   label { display: block; margin-top: 20px; font-size: 14px; font-weight: 650 }
   input {
     display: block; width: 100%; margin: 6px 0; padding: 11px;
-    border: 1px solid #d4d9d2; border-radius: 9px;
+    border: 1px solid var(--input-border); border-radius: 9px;
     font-family: inherit; font-size: 16px; color: inherit;
   }
   .actions { justify-content: flex-end; margin-top: 20px }
