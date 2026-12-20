@@ -72,12 +72,17 @@
   <div class={['file-list', { single: items.length === 1 }]} bind:this={list} bind:clientHeight={height} onscroll={() => top = list.scrollTop}>
     <div style:height="{items.length * row}px" style:padding-top="{start * row}px">
       {#each items.slice(start, end) as item, i (item.id)}
-        <button class="file" style:height="{row}px" data-item-id={item.id} aria-current={selectedId === item.id}
+        <button class={["file", { processing: item.state === "running" }]} style:height="{row}px" data-item-id={item.id} aria-current={selectedId === item.id}
           onclick={() => select(item.id)} onkeydown={event => navigate(event, start + i)}>
           <canvas width="84" height="84" aria-hidden="true" {@attach node => thumbnail(node, files.get(item.id))}></canvas>
           <span>
             <strong title={item.name}>{item.index + 1}. {item.name}</strong>
             <small class={{ warning: item.error || filters.uncertain(item) }}>
+              {#if item.state === 'done'}
+                <svg class="done-check" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {/if}
               {labels[item.state]}{edits.has(item.id) ? ' · Edited' : ''}{filters.uncertain(item) ? ' · Uncertain' : ''}
             </small>
           </span>

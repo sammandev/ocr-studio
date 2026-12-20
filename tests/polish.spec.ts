@@ -26,3 +26,12 @@ test('dragging over the drop zone shows the scan beam', async ({ page }) => {
   const tilt = await page.locator('.illustration').evaluate(el => getComputedStyle(el).transform)
   expect(tilt).not.toBe('none')
 })
+
+test('finishing an image pops a check and running rows shimmer', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Try a sample' }).click()
+  await page.getByRole('button', { name: 'Start extraction' }).click()
+  await expect(page.locator('.file.processing').first()).toBeAttached({ timeout: 15000 })
+  await expect(page.getByLabel('Editable text')).toHaveValue('Hello\n日本語\nIndonesia', { timeout: 90000 })
+  await expect(page.locator('.done-check').first()).toBeVisible()
+})
