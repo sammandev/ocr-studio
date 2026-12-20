@@ -1,6 +1,7 @@
 <script lang="ts">
   import sample from '../../evaluation/mixed.png'
   import Icon from './Icon.svelte'
+  import ImageLink from './ImageLink.svelte'
   import Illustration from './Illustration.svelte'
 
   let { choose, add }: { choose: () => void; add: (files: File[]) => void } = $props()
@@ -23,7 +24,7 @@
 </script>
 
 <h1>Extract text</h1>
-<p class="intro">Turn a batch of images into editable text. Everything stays on your device.</p>
+<p class="intro">Turn a batch of images into editable text. Recognition runs on your device.</p>
 <section aria-label="Import images" class={['drop', { dragging }]}
   ondragover={event => { event.preventDefault(); dragging = true }}
   ondragleave={event => {
@@ -37,7 +38,11 @@
   <Illustration />
   <h2>{dragging ? 'Release to add images' : 'Drop images here'}</h2>
   <div class="formats">PNG <span>·</span> JPEG <span>·</span> WebP</div>
-  <button class="primary choose" onclick={choose}><Icon name="upload" size={20}/> Choose images</button>
+  <div class="actions import-actions">
+    <button class="primary choose" onclick={choose}><Icon name="upload" size={20}/> Choose images</button>
+    <ImageLink {add} disabled={loading}/>
+  </div>
+  <small class="paste-hint">Or paste an image with <kbd>Ctrl + V</kbd></small>
   <button class="sample" onclick={example} disabled={loading}>Try a sample <Icon name="arrow" size={16}/></button>
   {#if failed}<p role="alert">Sample unavailable. Choose a local image instead.</p>{/if}
 </section>

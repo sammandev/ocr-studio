@@ -50,7 +50,7 @@ test('offline restart requires source reselection', async ({ page, context }) =>
   await expect(page.getByText('Offline ready', { exact: true })).toBeVisible({ timeout: 15_000 })
   await expect.poll(async () => (await snapshot(page)).records.length).toBe(2)
   const { blobs: savedBlobs, urls } = await snapshot(page)
-  expect(urls.every(url => /^http:\/\/127\.0\.0\.1:4173\/(?:$|assets\/|ocr\/)/.test(url))).toBe(true)
+  expect(urls.every(url => /^http:\/\/127\.0\.0\.1:4173\/(?:$|assets\/|ocr\/|ocr-studio\.svg$)/.test(url))).toBe(true)
   expect(urls.some(url => url.endsWith('english.png'))).toBe(false)
   const ids = await page.locator('[data-item-id]').evaluateAll(rows => rows.map(row => row.getAttribute('data-item-id')))
   const session = await context.newCDPSession(page)

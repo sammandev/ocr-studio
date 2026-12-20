@@ -5,7 +5,7 @@ import lock from '../models.lock.json' with { type: 'json' }
 
 const digest = data => createHash('sha256').update(data).digest('hex')
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
-const shell = new Set(['index.html'])
+const shell = new Set(['index.html', 'ocr-studio.svg'])
 for (const { file, css = [], assets = [] } of Object.values(manifest)) {
   for (const path of [file, ...css, ...assets]) shell.add(path)
 }

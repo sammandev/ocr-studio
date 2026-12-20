@@ -1,6 +1,6 @@
 <script lang="ts">
   const paths = {
-    logo: 'M9 3H5q-2 0-2 2v4m12-6h4q2 0 2 2v4M3 15v4q0 2 2 2h4m6 0h4q2 0 2-2v-4M2 12h20M8 8h8m-8 8h5',
+    link: 'M10 6l2-2a5.65 5.65 0 0 1 8 8l-2 2M14 18l-2 2a5.65 5.65 0 0 1-8-8l2-2M8 16l8-8',
     shield: 'M12 2C9 4 6 5 4 5v6q0 7 8 11 8-4 8-11V5q-4-1-8-3ZM8.5 12l2.5 2.5 5-5',
     help: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 5 2.2q-2 1-2 2.8m0 3h.01',
     upload: 'M12 16V3m-5 5 5-5 5 5M3 14v5q0 2 2 2h14q2 0 2-2v-5',
@@ -17,6 +17,6 @@
 </script>
 
 <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none"
-  stroke="currentColor" stroke-width={name === 'logo' ? 2.2 : 1.8} stroke-linecap="round" stroke-linejoin="round">
+  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path d={paths[name]} />
 </svg>

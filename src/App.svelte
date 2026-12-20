@@ -12,6 +12,7 @@
   import FileList from './ui/FileList.svelte'
   import Review from './ui/Review.svelte'
   import Import from './ui/Import.svelte'
+  import ImageLink from './ui/ImageLink.svelte'
   import Icon from './ui/Icon.svelte'
   import { filters } from './ui/flags'
   import './app.css'
@@ -144,6 +145,16 @@
     valid.forEach((file, i) => files.set(items[offset + i].id, file))
   }
 
+  function paste(event: ClipboardEvent) {
+    if (busy || event.defaultPrevented || document.querySelector('dialog[open]')) return
+    const target = event.target
+    if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select'))) return
+    const pasted = Array.from(event.clipboardData?.files ?? [])
+    if (!pasted.some(file => file.type.startsWith('image/'))) return
+    event.preventDefault()
+    add(pasted)
+  }
+
   async function start() {
     paused = false
     if (loading) return
@@ -265,13 +276,13 @@
   })
 </script>
 
-<svelte:window onbeforeunload={event => { if (saving || saveFailed || cleared) event.preventDefault() }}
+<svelte:window onpaste={paste} onbeforeunload={event => { if (saving || saveFailed || cleared) event.preventDefault() }}
   onoffline={() => refreshOffline()} onfocus={() => { if (!checking && !loading) void refreshOffline() }}/>
 
 <History {busy} {batch} {leaveBatch} {replaceBatch} {clear}>
   {#snippet header(trigger)}
     <header>
-      <div class="brand"><Icon name="logo" size={34}/>OCR Studio</div>
+      <div class="brand"><img src="/ocr-studio.svg" alt="" width="34" height="34"/>OCR Studio</div>
       <div class="utility">
         <span><Icon name="shield" size={17}/> {availability === 'ready' ? 'Offline ready' : 'This device'}</span>
         {@render trigger()}
@@ -286,11 +297,12 @@
     <button class="plain" aria-label="Close help" onclick={() => help.close()}><Icon name="close"/></button>
   </div>
   <h3>Extract</h3>
-  <p>Choose PNG, JPEG or WebP images, then start extraction. Keep this tab open. Printed English, Simplified and Traditional Chinese, Japanese and Indonesian can appear together.</p>
+  <p>Choose or paste PNG, JPEG or WebP images, then start extraction. Keep this tab open. Printed English, Simplified and Traditional Chinese, Japanese and Indonesian can appear together.</p>
   <h3>Review &amp; export</h3>
   <p>Use ↑ and ↓ in the file list. Select a line to locate it in the original. Check uncertain lines (missing scores or below 80%) and correct mistakes or reading order in the editor.</p>
   <p>TXT uses your edits. JSON also keeps the original lines, positions and scores. Both export the whole batch, even when filtered.</p>
   <h3>Privacy</h3>
+  <p>From URL contacts the image host only when you select Add image. The link isn’t saved.</p>
   <p>Recognition runs on this device. Your images, filenames and text are not uploaded. Filenames, text and edits stay in this browser until cleared in History. Export before closing this tab.</p>
   <p>The browser downloads the model on first use. Wait for Offline ready before disconnecting. Clearing site data also removes offline files.</p>
   {#if import.meta.env.PROD && availability !== 'ready'}
@@ -318,9 +330,11 @@
   {:else}
     <div class="split title">
       <h1>Extract text</h1>
+      <button class="plain" disabled={busy} onclick={() => { if (leaveBatch()) replaceBatch() }}>New batch</button>
       <div class="actions">
-        <button class="plain" disabled={busy} onclick={() => { if (leaveBatch()) replaceBatch() }}>New batch</button>
+        <small class="paste-hint">Paste <kbd>Ctrl + V</kbd></small>
         <button disabled={busy} onclick={() => input.click()}><Icon name="plus"/> Add more</button>
+        <ImageLink {add} disabled={busy}/>
       </div>
     </div>
     <div class="bar">

@@ -54,7 +54,6 @@ header {
 }
 .brand, .utility, .utility span, .actions, .notes p { display: flex; align-items: center; gap: 9px }
 .brand { font-weight: 780; font-size: 23px; letter-spacing: -.05em }
-.brand svg { color: var(--accent) }
 .utility { gap: 22px; font-size: 14px }
 .utility span { color: var(--pine); font-weight: 550; padding-right: 24px; border-right: 1px solid #d9ddd7 }
 .utility button { padding-inline: 6px }
@@ -103,8 +102,14 @@ dialog p { margin-top: 6px; font-size: 15px }
 .drop h2 { font-size: 28px; font-weight: 700; letter-spacing: -.045em }
 .formats { margin: 10px 0 25px; color: var(--muted); font-size: 14px }
 .formats span { padding: 0 3px }
-.choose { min-height: 52px; padding-inline: 27px; font-size: 17px; border-radius: 11px; gap: 11px; box-shadow: 0 2px 3px #123b3024 }
-.sample { margin-top: 10px; color: var(--pine) }
+.choose { padding-inline: 27px; font-size: 17px; gap: 11px; box-shadow: 0 2px 3px #123b3024 }
+.import-actions { justify-content: center }
+.import-actions > button { min-height: 52px; border-radius: 11px }
+.import-actions > button:not(.choose) { font-size: 16px; padding-inline: 20px; color: var(--pine) }
+.paste-hint { white-space: nowrap }
+.drop .paste-hint { margin-top: 16px }
+kbd { padding: 2px 5px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; background: #faf9f6; font-size: 12px }
+.sample { margin-top: 4px; color: var(--pine) }
 .notes { gap: 18px }
 .notes p { font-size: 14px; letter-spacing: -.012em }
 .notes svg { color: #586e65 }
@@ -112,6 +117,7 @@ dialog p { margin-top: 6px; font-size: 15px }
 /* Batch controls */
 .workspace.batch { margin-top: 36px }
 .batch h1 { font-size: 35px }
+.title > .plain { margin-left: auto }
 .bar { margin: 24px 0; flex-wrap: wrap }
 .actions { flex-wrap: wrap }
 [role=status] { color: inherit; font-weight: 660; margin-bottom: 3px }
@@ -185,7 +191,7 @@ pre { overflow-wrap: anywhere; white-space: pre-wrap; background: var(--wash); m
 @media (max-width: 720px) {
   header { height: 64px; padding-inline: 16px }
   .brand { font-size: 19px; gap: 6px }
-  .brand svg { width: 27px }
+  .brand img { width: 27px; height: 27px }
   .utility, .utility button { gap: 6px; font-size: 13px }
   .utility span { gap: 5px; padding-right: 11px }
   .utility button { padding-right: 0 }
@@ -207,6 +213,13 @@ pre { overflow-wrap: anywhere; white-space: pre-wrap; background: var(--wash); m
   .batch button:not(.file) { padding-inline: 10px }
   .bar { margin: 13px 0 17px }
   .actions { gap: 6px }
+}
+@media (max-width: 520px) {
+  .import-actions { flex-direction: column; align-items: stretch; width: min(100%, 240px); gap: 9px }
+  .import-actions > button { min-height: 46px }
+  .title .actions { width: 100% }
+  .title .actions > button { flex: 1 }
+  .title .paste-hint { order: 1; width: 100%; margin-block: 6px }
 }
 @media (max-width: 370px) {
   .utility button svg { display: none }

@@ -9,7 +9,7 @@ test('no content sent', async ({ page, context, baseURL }) => {
     JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
   const worker = manifest[`node_modules/@paddleocr/paddleocr-js/dist/${lock.sdk.worker.file}`].file
   const paths = [
-    '', 'sw.js',
+    '', 'sw.js', 'ocr-studio.svg',
     ...Object.values(manifest).flatMap(({ file, css = [], assets = [] }) => [file, ...css, ...assets]),
     ...[...lock.ort.files, ...lock.small.detector.parts, ...lock.small.recognizer.parts]
       .map(part => `ocr/${part.file}`),

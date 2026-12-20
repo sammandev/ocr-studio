@@ -17,7 +17,7 @@ async function extract(page: Page, files: string[]) {
     const request = route.request()
     const url = new URL(request.url())
     if (url.origin === 'http://127.0.0.1:4173' && request.method() === 'GET' &&
-        !request.postData() && !url.search && /^\/(?:$|sw\.js$|assets\/|ocr\/|favicon\.ico$)/.test(url.pathname)) {
+        !request.postData() && !url.search && /^\/(?:$|sw\.js$|assets\/|ocr\/|favicon\.ico$|ocr-studio\.svg$)/.test(url.pathname)) {
       return route.continue()
     }
     external.push(url.href)
