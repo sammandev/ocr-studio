@@ -49,7 +49,8 @@ test('single copy and TXT match the editor, JSON preserves originals even after 
   await expect(copy).toBeEnabled()
   await capture(page, 'actions-single-desktop')
   await copy.click()
-  await expect(page.locator('[aria-live="polite"]').filter({ hasText: /copied/i })).toBeVisible()
+  await expect(page.locator('[aria-live="polite"]').filter({ hasText: /copied/i })).toBeAttached()
+  await expect(button(page, 'Copied')).toBeVisible()
   const original = JSON.parse(await download(page, 'JSON')).items[0].result
   expect(original.lines[0]).toMatchObject({ text: 'Hello world', quad: expect.any(Array), score: expect.any(Number) })
   await editor.fill('Edited')

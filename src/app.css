@@ -163,8 +163,20 @@ select { font-size: 13px; min-height: 34px; padding: 4px 8px; font-weight: 520; 
 .downloads button:last-child { border-radius: 0 9px 9px 0; border-left: none }
 .downloads button:focus-visible { z-index: 1 }
 .downloads button:hover:not(:disabled) { background: var(--wash) }
-.result-actions small { position: absolute; bottom: calc(100% + 5px); left: 0; pointer-events: none }
-.result-actions small:not(:empty) { background: var(--pine); color: white; padding: 4px 10px; border-radius: 6px }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.bar .copy-action { min-width: 120px; justify-content: center }
+.review .copy-action, .placeholder .copy-action { min-width: 96px; justify-content: center }
+.copied-check { animation: pop .35s ease-out }
 .review .result-actions { margin-top: 10px }
 .placeholder .result-actions { justify-content: center }
 .text-panel, .placeholder { container-type: inline-size }

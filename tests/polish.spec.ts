@@ -35,3 +35,20 @@ test('finishing an image pops a check and running rows shimmer', async ({ page }
   await expect(page.getByLabel('Editable text')).toHaveValue('Hello\n日本語\nIndonesia', { timeout: 90000 })
   await expect(page.locator('.done-check').first()).toBeVisible()
 })
+
+test('copy button confirms in place then reverts', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { async writeText() { /* record only */ } },
+    })
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Try a sample' }).click()
+  await page.getByRole('button', { name: 'Start extraction' }).click()
+  await expect(page.getByLabel('Editable text')).toHaveValue('Hello\n日本語\nIndonesia', { timeout: 90000 })
+  const copy = page.getByRole('button', { name: 'Copy', exact: true })
+  await copy.click()
+  await expect(page.getByRole('button', { name: 'Copied', exact: true })).toBeVisible()
+  await expect(copy).toBeVisible({ timeout: 5000 })
+})

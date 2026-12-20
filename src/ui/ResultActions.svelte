@@ -51,14 +51,20 @@
 </script>
 
 <div class="result-actions" role="group" aria-label={all ? 'All images' : 'Selected image'}>
-  <button class="primary" disabled={!canCopy} onclick={copy}>
-    <Icon name="copy" size={16}/>{all ? 'Copy all' : 'Copy'}
+  <button class="primary copy-action" disabled={!canCopy} onclick={copy}>
+    {#if copied}
+      <svg class="copied-check" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>{all ? 'Copied all' : 'Copied'}
+    {:else}
+      <Icon name="copy" size={16}/>{all ? 'Copy all' : 'Copy'}
+    {/if}
   </button>
   <div class="downloads">
     <button onclick={() => download('txt')}><Icon name="download" size={16}/>{all ? 'Download all TXT' : 'Download TXT'}</button>
     <button onclick={() => download('json')}><Icon name="download" size={16}/>{all ? 'Download all JSON' : 'Download JSON'}</button>
   </div>
-  <small aria-live="polite">{copied ? 'Copied' : ''}</small>
+  <small class="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</small>
 </div>
 
 {#if manual}
