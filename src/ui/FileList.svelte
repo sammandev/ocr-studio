@@ -14,6 +14,15 @@
   } = $props()
 
   const row = 68
+  const entered = new Set<string>()
+
+  function enterOnce(node: HTMLElement, id: string) {
+    if (entered.has(id)) return
+    entered.add(id)
+    node.classList.add('enter')
+    node.addEventListener('animationend', () => node.classList.remove('enter'), { once: true })
+  }
+
   let list: HTMLDivElement
   let height = $state(0)
   let top = $state(0)
@@ -73,7 +82,8 @@
     <div style:height="{items.length * row}px" style:padding-top="{start * row}px">
       {#each items.slice(start, end) as item, i (item.id)}
         <button class={["file", { processing: item.state === "running" }]} style:height="{row}px" data-item-id={item.id} aria-current={selectedId === item.id}
-          onclick={() => select(item.id)} onkeydown={event => navigate(event, start + i)}>
+          onclick={() => select(item.id)} onkeydown={event => navigate(event, start + i)}
+          {@attach node => enterOnce(node, item.id)}>
           <canvas width="84" height="84" aria-hidden="true" {@attach node => thumbnail(node, files.get(item.id))}></canvas>
           <span>
             <strong title={item.name}>{item.index + 1}. {item.name}</strong>

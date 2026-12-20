@@ -277,7 +277,7 @@ pre { overflow-wrap: anywhere; white-space: pre-wrap; background: var(--wash); m
   from { opacity: 0; transform: translateY(18px) }
   to { opacity: 1; transform: none }
 }
-header, .workspace > h1, .intro, .drop, .notes { animation: rise .45s ease-out both }
+header, .workspace > h1, .intro, .drop, .notes { animation: rise .45s ease-out backwards }
 .workspace > h1 { animation-delay: 60ms }
 .intro { animation-delay: 120ms }
 .drop { animation-delay: 180ms }
@@ -303,7 +303,8 @@ header, .workspace > h1, .intro, .drop, .notes { animation: rise .45s ease-out b
 .illustration { transition: transform .25s }
 .drop.dragging .illustration { transform: rotate(-2deg) scale(1.03) }
 
-.file { animation: rise .3s ease-out both; transition: transform .15s }
+.file { transition: transform .15s }
+.file.enter { animation: rise .3s ease-out backwards }
 button.file:hover:not(:disabled) { transform: translateY(-1px) }
 .done-check {
   display: inline-block;
@@ -320,7 +321,7 @@ button.file:hover:not(:disabled) { transform: translateY(-1px) }
 .file.processing {
   background: linear-gradient(100deg, var(--wash) 30%, white 45%, var(--wash) 60%);
   background-size: 250% 100%;
-  animation: rise .3s ease-out both, shimmer 1.6s linear infinite;
+  animation: shimmer 1.6s linear infinite;
 }
 @keyframes shimmer {
   from { background-position: 120% 0 }
