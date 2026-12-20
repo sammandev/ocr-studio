@@ -69,6 +69,15 @@
   let availability = $state<'ready' | 'cold' | 'incomplete'>('cold')
   let updateAvailable = $state(false)
   let checking = $state(false)
+  let dark = $state(document.documentElement.dataset.theme === 'dark')
+  function toggleTheme() {
+    dark = !dark
+    if (dark) document.documentElement.dataset.theme = 'dark'
+    else delete document.documentElement.dataset.theme
+    try {
+      localStorage.setItem('ocrstudio-theme', dark ? 'dark' : 'light')
+    } catch {}
+  }
   let checkId = 0
 
   async function refreshOffline(repair = false) {
@@ -333,6 +342,10 @@
       <div class="utility">
         <span><Icon name="shield" size={17}/> {availability === 'ready' ? 'Offline ready' : 'This device'}</span>
         {@render trigger()}
+        <button class="plain" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={dark ? 'Switch to light mode' : 'Switch to dark mode'} onclick={toggleTheme}>
+          <Icon name={dark ? 'sun' : 'moon'}/>
+        </button>
         <button class="plain" onclick={() => help.showModal()}><Icon name="help"/> Help</button>
       </div>
     </header>
