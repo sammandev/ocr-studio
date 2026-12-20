@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { serialize } from '../src/batch/export'
+import { plainText, serialize } from '../src/batch/export'
 import type { Item } from '../src/batch/types'
 import type { Result } from '../src/ocr/types'
 import { filters } from '../src/ui/flags'
@@ -8,19 +8,35 @@ const result: Result = {
   width: 20, height: 30, device: 'wasm', model: 'reference',
   lines: [{ id: '0', text: 'erased original', score: null, quad: [1,2,3,2,3,4,1,4] }],
 }
-const first: Item = { index: 0, id: '1', attempt: 1, name: 'same.png', state: 'done', result, edit: '' }
+const first: Item = { index: 0, id: '1', attempt: 1, name: 'same.png', state: 'done', result, edit: 'Edited' }
+
+test('plain text joins nonempty completed pages in import order without changing the input', () => {
+  const second = { ...first, index: 1, id: '2', edit: 'Second' }
+  const failed: Item = { ...first, index: 2, id: '3', state: 'failed' }
+  expect(plainText([second, failed, first])).toBe('Edited\n\nSecond')
+  expect(plainText([{ ...first, edit: '' }])).toBe('')
+  const pages: Item[] = [second, { ...failed, state: 'empty', edit: '' }, first]
+  expect(plainText(pages)).toBe('Edited\n\nSecond')
+  expect(pages.map(item => item.id)).toEqual(['2', '3', '1'])
+})
+
+test('plain text keeps original lines and verbatim edits on blank images', () => {
+  expect(plainText([{ ...first, edit: undefined }])).toBe('erased original')
+  const edit = '  手動\ncorrection\u003b\u2014\n'
+  expect(plainText([{ ...first, state: 'empty', result: { ...result, lines: [] }, edit }])).toBe(edit)
+})
 
 test('plain headings preserve the punctuation in filenames and text', () => {
   const name = 'notes\u003b1.png'
   const edit = 'left\u2014right\u003b ok'
   expect(serialize([{ ...first, name, edit }], 'txt')).toBe(`Image #1: ${name}\n${edit}`)
-  expect(serialize([first], 'txt')).toBe('Image #1: same.png\n')
+  expect(serialize([{ ...first, edit: '' }], 'txt')).toBe('Image #1: same.png\n')
 })
 
 test('partial duplicate-name export retains cleared edit', () => {
   const items: Item[] = [
     { id: '3', index: 2, attempt: 2, name: 'bad.jpg', state: 'failed', error: 'decode failed' },
-    first,
+    { ...first, edit: '' },
     { ...first, id: '2', index: 1, edit: '手動\ncorrection' },
   ]
   const json = JSON.parse(serialize(items, 'json'))
@@ -48,6 +64,7 @@ test('a blank page is complete; names contain no paths and exports exclude file 
 
 test.each(['queued','running','failed','cancelled','needs-file'] as const)('partial: %s', state => {
   const items = [{ ...first, state, result: undefined }]
+  expect(plainText([{ ...first, state, edit: 'stale' }])).toBe('')
   expect(JSON.parse(serialize(items, 'json')).partial).toBe(true)
   expect(serialize(items, 'txt')).toMatch(/PARTIAL.*SKIPPED/s)
 })

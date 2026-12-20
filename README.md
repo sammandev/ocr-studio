@@ -48,10 +48,15 @@ After `npm run models` and `npm run build`, sign in with `npx cf@1.2.0 auth logi
    and reading order in the editor. Review flags aren't a guarantee: check
    for omissions too, especially on handwriting, vertical Japanese, comics,
    tables and complex layouts. The app doesn't reconstruct spreadsheets.
-3. **Export TXT** uses your edits. **Export JSON** also keeps the original
-   lines, positions and scores. Both include filenames and cover the whole
-   batch in import order, even when filtered. Unfinished or failed items
-   make the export partial.
+3. Below the editor, **Copy** and **Download TXT** use exactly the text
+   shown, without a heading. Clearing it disables copy and leaves TXT empty.
+   **Download JSON** keeps the original lines, positions and scores alongside
+   any edit. Individual filenames start with the image number.
+4. For multiple images, **Copy all** joins nonempty completed text with a
+   blank line. **Download all TXT** and **Download all JSON** include file
+   labels. These actions use import order regardless of the file filter.
+   Unfinished or failed images are marked in partial downloads, even for
+   a single image. If clipboard access fails, copy the selected text manually.
 
 Each OCR attempt has a 120-second watchdog per image. If WebGPU times out,
 the app retries that image on the local CPU. If the CPU times out, the app

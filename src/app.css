@@ -151,6 +151,28 @@ select { font-size: 13px; min-height: 34px; padding: 4px 8px; font-weight: 520; 
 .warning { color: #ac421d }
 .no-files, .placeholder { text-align: center; align-self: center; padding: 20px; font-size: 14px }
 
+/* Result actions */
+.result-actions, .downloads { display: flex; align-items: stretch }
+.result-actions { position: relative; flex-wrap: wrap; gap: 7px; color: var(--pine) }
+.batch .result-actions button { padding-inline: 10px; gap: 6px; font-size: 13px; white-space: nowrap }
+.downloads button:first-child { border-radius: 9px 0 0 9px }
+.downloads button:last-child { border-radius: 0 9px 9px 0; border-left: none }
+.downloads button:focus-visible { z-index: 1 }
+.downloads button:hover:not(:disabled) { background: var(--wash) }
+.result-actions small { position: absolute; bottom: calc(100% + 5px); left: 0; pointer-events: none }
+.result-actions small:not(:empty) { background: var(--pine); color: white; padding: 4px 10px; border-radius: 6px }
+.review .result-actions { margin-top: 10px }
+.placeholder .result-actions { justify-content: center }
+.text-panel, .placeholder { container-type: inline-size }
+dialog textarea { margin-block: 16px }
+@container (max-width: 360px) {
+  .downloads svg { display: none }
+  .batch .result-actions button { padding-inline: 8px }
+}
+@container (max-width: 230px) {
+  .batch .result-actions .downloads button { padding-inline: 4px; white-space: normal }
+}
+
 /* Image and transcript */
 .review { display: grid; grid-template-columns: 1.08fr 1fr; gap: 21px; padding: 20px }
 .review .split { min-height: 24px; margin-bottom: 10px }
@@ -220,6 +242,8 @@ pre { overflow-wrap: anywhere; white-space: pre-wrap; background: var(--wash); m
   .title .actions { width: 100% }
   .title .actions > button { flex: 1 }
   .title .paste-hint { order: 1; width: 100%; margin-block: 6px }
+  .bar .downloads svg { display: none }
+  .batch .bar .result-actions button { padding-inline: 7px }
 }
 @media (max-width: 370px) {
   .utility button svg { display: none }

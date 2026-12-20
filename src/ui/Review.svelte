@@ -4,6 +4,7 @@
   import { order } from '../ocr/order'
   import { recognizedText } from '../batch/export'
   import { labels, uncertain } from './flags'
+  import ResultActions from './ResultActions.svelte'
 
   let { item, file, onEdit }: {
     item: Item
@@ -90,6 +91,7 @@
       </div>
       <textarea id="editor" rows="5" spellcheck="false" autocomplete="off" translate="no"
         value={item.edit ?? recognizedText(lines)} oninput={event => onEdit(event.currentTarget.value)}></textarea>
+      <ResultActions items={[item]} all={false}/>
       {#if lines.length > 1}
         <label class="split order">Reading order
           <select bind:value={layout}>
@@ -115,6 +117,7 @@
       {:else}
         <p>Text will appear here for review.</p>
       {/if}
+      <ResultActions items={[item]} all={false}/>
     </div>
   {/if}
 </div>

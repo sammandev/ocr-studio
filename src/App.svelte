@@ -6,11 +6,11 @@
   import type { Engine } from './ocr/types'
   import { createQueue } from './batch/queue'
   import { EngineError, type Item, type Queue } from './batch/types'
-  import { serialize } from './batch/export'
   import { save, clearHistory } from './history'
   import History from './ui/History.svelte'
   import FileList from './ui/FileList.svelte'
   import Review from './ui/Review.svelte'
+  import ResultActions from './ui/ResultActions.svelte'
   import Import from './ui/Import.svelte'
   import ImageLink from './ui/ImageLink.svelte'
   import Icon from './ui/Icon.svelte'
@@ -255,17 +255,6 @@
     return edits.has(item.id) ? { ...item, edit: edits.get(item.id) } : item
   }
 
-  function download(format: 'txt' | 'json') {
-    const content = serialize(items.map(withEdit), format)
-    const type = format === 'json' ? 'application/json' : 'text/plain'
-    const href = URL.createObjectURL(new Blob([content], { type: `${type};charset=utf-8` }))
-    const link = document.createElement('a')
-    link.href = href
-    link.download = `ocr-studio.${format}`
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(href), 1000)
-  }
-
   const busy = $derived(loading || running || inFlight)
   const status = $derived.by(() => {
     if (!queued && !running) return counts.cancelled || counts['needs-file'] ? 'Partial' : 'Complete'
@@ -300,7 +289,8 @@
   <p>Choose or paste PNG, JPEG or WebP images, then start extraction. Keep this tab open. Printed English, Simplified and Traditional Chinese, Japanese and Indonesian can appear together.</p>
   <h3>Review &amp; export</h3>
   <p>Use ↑ and ↓ in the file list. Select a line to locate it in the original. Check uncertain lines (missing scores or below 80%) and correct mistakes or reading order in the editor.</p>
-  <p>TXT uses your edits. JSON also keeps the original lines, positions and scores. Both export the whole batch, even when filtered.</p>
+  <p>Copy and Download TXT use the exact text in the editor. Download JSON also keeps the original lines, positions and scores.</p>
+  <p>Copy all joins nonempty results with a blank line. Download all TXT and Download all JSON include unfinished and failed images. All three use import order, even when filtered.</p>
   <h3>Privacy</h3>
   <p>From URL contacts the image host only when you select Add image. The link isn’t saved.</p>
   <p>Recognition runs on this device. Your images, filenames and text are not uploaded. Filenames, text and edits stay in this browser until cleared in History. Export before closing this tab.</p>
@@ -350,7 +340,7 @@
           <progress max={loading ? 100 : items.length} value={loading ? progress : processed} aria-label={loading ? 'Model loading' : 'Batch progress'}></progress>
           <small>Keep this tab open.</small>
         {:else}
-          <small>{counts.failed || counts.cancelled || counts['needs-file'] ? 'Partial export' : 'Ready to export'} · All files in import order</small>
+          <small>{counts.failed || counts.cancelled || counts['needs-file'] ? 'Partial export' : 'Ready to export'}{items.length > 1 ? ' · All files in import order' : ''}</small>
         {/if}
       </div>
       <div class="actions">
@@ -364,8 +354,9 @@
           {/if}
           <button class="plain" onclick={cancel}>Cancel</button>
         {/if}
-        <button class={{ primary: !queued && !running }} onclick={() => download('txt')}><Icon name="download"/> Export TXT</button>
-        <button onclick={() => download('json')}><Icon name="download"/> Export JSON</button>
+        {#if items.length > 1}
+          <ResultActions items={items.map(withEdit)} all={true}/>
+        {/if}
       </div>
     </div>
     {#if failure && selected?.error !== failure}<p role="alert">{failure}</p>{/if}
