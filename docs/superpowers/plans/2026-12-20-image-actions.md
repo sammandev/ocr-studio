@@ -28,7 +28,7 @@
 
 ### Task 1: Branding and image import
 
-**Files:** `public/ocr-studio.svg`, `index.html`, `scripts/build-cache.mjs`, `src/App.svelte`, `src/app.css`, `src/ui/{Icon,Import,ImageLink}.svelte`, `src/image-link.worker.ts`, `tests/{imports,cpu,privacy}.spec.ts`.
+**Files:** `public/ocr-studio.svg`, `index.html`, `scripts/build-cache.mjs`, `src/App.svelte`, `src/app.css`, `src/ui/{Icon,Import,ImageLink}.svelte`, `src/image-link.worker.ts`, `tests/{imports,cpu,privacy,offline}.spec.ts`.
 
 **Interfaces:** Reuse `add(files: File[]): void`. `ImageLink` accepts `add` and `disabled: boolean`. Worker accepts a URL string and returns `{file: File}` or `{error: string}`.
 
