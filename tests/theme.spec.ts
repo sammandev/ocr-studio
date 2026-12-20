@@ -6,7 +6,7 @@ test('dark theme tokens change page colors and light stays unchanged', async ({ 
   expect(lightBg).toBe('rgb(250, 249, 246)')
   await page.evaluate(() => { document.documentElement.dataset.theme = 'dark' })
   const darkBg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)
-  expect(darkBg).not.toBe(lightBg)
+  expect(darkBg).toBe('rgb(16, 26, 23)')
   const darkInk = await page.evaluate(() => getComputedStyle(document.documentElement).color)
   const [r, g, b] = darkInk.match(/\d+/g)!.map(Number)
   expect((r + g + b) / 3).toBeGreaterThan(170)
@@ -18,7 +18,7 @@ test('dark surfaces and input borders follow the theme', async ({ page }) => {
   // .drop transitions its background over .25s, so poll until the flip lands
   await expect.poll(async () =>
     page.locator('.drop').evaluate(el => getComputedStyle(el).backgroundColor)
-  ).not.toBe('rgb(255, 255, 255)')
+  ).toBe('rgb(24, 36, 32)')
   const border = await page.getByRole('button', { name: 'From URL' }).evaluate(el => getComputedStyle(el).borderColor)
   expect(border).not.toBe('rgb(212, 217, 210)')
 })
@@ -77,7 +77,7 @@ test('body text contrast is at least 4.5 in both themes', async ({ page }) => {
       else delete document.documentElement.dataset.theme
     }, theme)
     const [ink, bg] = await page.evaluate(() => [
-      getComputedStyle(document.documentElement).color,
+      getComputedStyle(document.querySelector('main p')!).color,
       getComputedStyle(document.documentElement).backgroundColor,
     ])
     const ratio = (Math.max(luminance(ink), luminance(bg)) + 0.05) / (Math.min(luminance(ink), luminance(bg)) + 0.05)
