@@ -22,3 +22,25 @@ test('dark surfaces and input borders follow the theme', async ({ page }) => {
   const border = await page.getByRole('button', { name: 'From URL' }).evaluate(el => getComputedStyle(el).borderColor)
   expect(border).not.toBe('rgb(212, 217, 210)')
 })
+
+test('saved dark theme applies before the app module runs', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ocrstudio-theme', 'dark'))
+  await page.goto('/')
+  const theme = await page.evaluate(() => document.documentElement.dataset.theme)
+  expect(theme).toBe('dark')
+})
+
+test('denied storage does not crash the page', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      get() { throw new Error('denied') },
+    })
+  })
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Try a sample' })).toBeVisible()
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(String(error)))
+  await page.waitForTimeout(500)
+  expect(errors).toEqual([])
+})

@@ -2,8 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>try{if(localStorage.getItem('ocrstudio-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
     <!-- OpenCV uses Function for its bindings and fetches embedded WASM from a data URI. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval'; worker-src 'self'; connect-src 'self' data:; img-src 'self' blob: data:; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' 'sha256-zDJh86HasTdLjLSmWYxy3Wqvobk6RYjs211h9pz3M90='; worker-src 'self'; connect-src 'self' data:; img-src 'self' blob: data:; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
     <link rel="icon" type="image/svg+xml" href="/ocr-studio.svg">
     <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1">
