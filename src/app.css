@@ -270,6 +270,28 @@ header, .workspace > h1, .intro, .drop, .notes { animation: rise .45s ease-out b
 .drop { animation-delay: 180ms }
 .notes { animation-delay: 240ms }
 
+.scanbeam {
+  position: absolute;
+  inset-inline: 24px;
+  top: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
+  box-shadow: 0 0 12px #ec572c80, 0 0 4px #ec572c60;
+  animation: sweep 1.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes sweep {
+  0%, 100% { transform: translateY(0); opacity: .95 }
+  50% { transform: translateY(clamp(340px, 46vh, 470px)); opacity: .55 }
+}
+.drop { transition: transform .25s, background .25s }
+.drop.dragging { transform: translateY(-4px) }
+.drop.dragging::after { border-color: var(--accent); box-shadow: 0 0 0 4px #ec572c14, 0 0 22px #ec572c30 }
+.illustration { transition: transform .25s }
+.drop.dragging .illustration { transform: rotate(-2deg) scale(1.03) }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
 }

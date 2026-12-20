@@ -36,6 +36,7 @@
     if (event.dataTransfer) add(Array.from(event.dataTransfer.files))
   }}>
   <Illustration />
+  {#if dragging}<div class="scanbeam" aria-hidden="true"></div>{/if}
   <h2>{dragging ? 'Release to add images' : 'Drop images here'}</h2>
   <div class="formats">PNG <span>·</span> JPEG <span>·</span> WebP</div>
   <div class="actions import-actions">

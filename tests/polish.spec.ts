@@ -17,3 +17,12 @@ test('reduced motion disables entrance animation', async ({ browser }) => {
   expect(name).toBe('none')
   await context.close()
 })
+
+test('dragging over the drop zone shows the scan beam', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.scanbeam')).toHaveCount(0)
+  await page.locator('.drop').dispatchEvent('dragover')
+  await expect(page.locator('.scanbeam')).toBeVisible()
+  const tilt = await page.locator('.illustration').evaluate(el => getComputedStyle(el).transform)
+  expect(tilt).not.toBe('none')
+})
