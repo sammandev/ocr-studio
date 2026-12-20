@@ -52,3 +52,23 @@ test('copy button confirms in place then reverts', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Copied', exact: true })).toBeVisible()
   await expect(copy).toBeVisible({ timeout: 5000 })
 })
+
+test('model loading shows the animated scanner with reassurance', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Try a sample' }).click()
+  await page.getByRole('button', { name: 'Start extraction' }).click()
+  const scanner = page.locator('.scanner')
+  await expect(scanner).toBeVisible({ timeout: 15000 })
+  await expect(scanner).toContainText(/once|offline/i)
+  await expect(page.getByLabel('Editable text')).toHaveValue('Hello\n日本語\nIndonesia', { timeout: 90000 })
+  await expect(scanner).toHaveCount(0)
+})
+
+test('processing an image sweeps a scanline over its preview', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Try a sample' }).click()
+  await page.getByRole('button', { name: 'Start extraction' }).click()
+  await expect(page.locator('.scanline')).toBeVisible({ timeout: 15000 })
+  await expect(page.getByLabel('Editable text')).toHaveValue('Hello\n日本語\nIndonesia', { timeout: 90000 })
+  await expect(page.locator('.scanline')).toHaveCount(0)
+})

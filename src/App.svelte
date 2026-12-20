@@ -48,6 +48,18 @@
   let engine: Engine | undefined
   let loading = $state(false)
   let progress = $state(0)
+  const reassurances = ['This download happens once', 'Then recognition works offline', 'Your images stay on this device']
+  let reassurance = $state(reassurances[0])
+  $effect(() => {
+    if (!loading) return
+    let step = 0
+    reassurance = reassurances[0]
+    const rotation = setInterval(() => {
+      step = (step + 1) % reassurances.length
+      reassurance = reassurances[step]
+    }, 4000)
+    return () => clearInterval(rotation)
+  })
   let failure = $state('')
   let notice = $state('')
   let importError = $state('')
@@ -398,6 +410,12 @@
         </p>
         {#if running || queued}
           <progress max={loading ? 100 : items.length} value={loading ? progress : processed} aria-label={loading ? 'Model loading' : 'Batch progress'}></progress>
+          {#if loading}
+            <div class="scanner" role="img" aria-label="Loading the recognition model">
+              <div class="scanner-track"><div class="scanner-beam"></div></div>
+              <small>{reassurance}</small>
+            </div>
+          {/if}
           <small>Keep this tab open.</small>
         {:else}
           <small>{counts.failed || counts.cancelled || counts['needs-file'] ? 'Partial export' : 'Ready to export'}{items.length > 1 ? ' · All files in import order' : ''}</small>

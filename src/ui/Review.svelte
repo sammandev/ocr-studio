@@ -47,6 +47,7 @@
       {#if file && !unavailable}
         <div class="image">
           <img alt="Selected original" {@attach image => source(image, file!)} onerror={() => unavailable = true}/>
+          {#if item.state === 'running'}<div class="scanline" aria-hidden="true"></div>{/if}
           {#if item.result && lines.length}
             <svg viewBox="0 0 {item.result.width} {item.result.height}" aria-label="Detected lines">
               {#each lines as line, i (line.id)}

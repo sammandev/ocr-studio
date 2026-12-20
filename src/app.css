@@ -69,6 +69,7 @@ dialog p { margin-top: 6px; font-size: 15px }
 /* Import */
 .intro { font-size: 17px; letter-spacing: -.012em; margin-top: 10px }
 .drop {
+  overflow: hidden;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -285,18 +286,16 @@ header, .workspace > h1, .intro, .drop, .notes { animation: rise .45s ease-out b
 .scanbeam {
   position: absolute;
   inset-inline: 24px;
-  top: 24px;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
-  box-shadow: 0 0 12px #ec572c80, 0 0 4px #ec572c60;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent) 25%, var(--accent) 75%, transparent) bottom / 100% 3px no-repeat;
   animation: sweep 1.6s ease-in-out infinite;
   pointer-events: none;
   z-index: 1;
 }
 @keyframes sweep {
-  0%, 100% { transform: translateY(0); opacity: .95 }
-  50% { transform: translateY(clamp(340px, 46vh, 470px)); opacity: .55 }
+  0%, 100% { transform: translateY(calc(-100% + 16px)); opacity: .95 }
+  50% { transform: translateY(-8px); opacity: .6 }
 }
 .drop { transition: transform .25s, background .25s }
 .drop.dragging { transform: translateY(-4px) }
@@ -327,6 +326,42 @@ button.file:hover:not(:disabled) { transform: translateY(-1px) }
   from { background-position: 120% 0 }
   to { background-position: -120% 0 }
 }
+
+.scanner { width: min(320px, 100%); margin-top: 8px }
+.scanner-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--wash);
+  overflow: hidden;
+  position: relative;
+}
+.scanner-beam {
+  position: absolute;
+  inset-block: 0;
+  width: 35%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--accent) 45%, var(--accent) 55%, transparent);
+  animation: beam 1.4s ease-in-out infinite;
+}
+@keyframes beam {
+  0% { transform: translateX(-100%) }
+  100% { transform: translateX(285%) }
+}
+.scanner small { display: block; margin-top: 4px }
+.scanline {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent) 25%, var(--accent) 75%, transparent) bottom / 100% 3px no-repeat;
+  animation: scan 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes scan {
+  0%, 100% { transform: translateY(calc(-100% + 3px)); opacity: .95 }
+  50% { transform: translateY(0); opacity: .6 }
+}
+.image { overflow: hidden }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
