@@ -1,0 +1,8 @@
+[
+  {"file":"english.png", "lines":["Hello world"], "fonts":["arial.ttf"]},
+  {"file":"simplified.png", "lines":["简体中文"], "fonts":["msyh.ttc"]},
+  {"file":"traditional.png", "lines":["繁體中文"], "fonts":["msjh.ttc"]},
+  {"file":"japanese.png", "lines":["こんにちは"], "fonts":["YuGothM.ttc"]},
+  {"file":"indonesian.png", "lines":["Selamat pagi"], "fonts":["arial.ttf"]},
+  {"file":"mixed.png", "lines":["Hello","日本語","Indonesia"], "fonts":["arial.ttf","YuGothM.ttc","arial.ttf"]}
+]

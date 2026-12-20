@@ -1,0 +1,693 @@
+[
+  {
+    "file": "english.png",
+    "language": "en",
+    "category": "printed",
+    "lines": [
+      {
+        "text": "Hello world",
+        "quad": [
+          63,
+          71,
+          341,
+          71,
+          341,
+          121,
+          63,
+          121
+        ]
+      }
+    ]
+  },
+  {
+    "file": "rotated.jpg",
+    "language": "en",
+    "category": "rotated scan",
+    "lines": [
+      {
+        "text": "Hello world",
+        "quad": [
+          63,
+          71,
+          341,
+          71,
+          341,
+          121,
+          63,
+          121
+        ]
+      }
+    ]
+  },
+  {
+    "file": "simplified.png",
+    "language": "zh-Hans",
+    "category": "printed",
+    "lines": [
+      {
+        "text": "简体中文",
+        "quad": [
+          59,
+          67,
+          292,
+          67,
+          292,
+          131,
+          59,
+          131
+        ]
+      }
+    ]
+  },
+  {
+    "file": "traditional.png",
+    "language": "zh-Hant",
+    "category": "printed",
+    "lines": [
+      {
+        "text": "繁體中文",
+        "quad": [
+          62,
+          68,
+          290,
+          68,
+          290,
+          127,
+          62,
+          127
+        ]
+      }
+    ]
+  },
+  {
+    "file": "japanese.png",
+    "language": "ja",
+    "category": "printed",
+    "lines": [
+      {
+        "text": "こんにちは",
+        "quad": [
+          69,
+          66,
+          344,
+          66,
+          344,
+          122,
+          69,
+          122
+        ]
+      }
+    ]
+  },
+  {
+    "file": "indonesian.png",
+    "language": "id",
+    "category": "printed",
+    "lines": [
+      {
+        "text": "Selamat pagi",
+        "quad": [
+          61,
+          70,
+          392,
+          70,
+          392,
+          132,
+          61,
+          132
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mixed.png",
+    "language": "mixed",
+    "category": "printed",
+    "lines": [
+      {
+        "text": "Hello",
+        "quad": [
+          63,
+          71,
+          194,
+          71,
+          194,
+          121,
+          63,
+          121
+        ]
+      },
+      {
+        "text": "日本語",
+        "quad": [
+          70,
+          176,
+          235,
+          176,
+          235,
+          236,
+          70,
+          236
+        ]
+      },
+      {
+        "text": "Indonesia",
+        "quad": [
+          64,
+          295,
+          309,
+          295,
+          309,
+          345,
+          64,
+          345
+        ]
+      }
+    ]
+  },
+  {
+    "file": "website.png",
+    "language": "id",
+    "category": "website",
+    "lines": [
+      {
+        "text": "Cari produk",
+        "quad": [
+          39,
+          87,
+          235,
+          87,
+          235,
+          130,
+          39,
+          130
+        ]
+      },
+      {
+        "text": "Lihat semua",
+        "quad": [
+          61,
+          218,
+          267,
+          218,
+          267,
+          254,
+          61,
+          254
+        ]
+      }
+    ]
+  },
+  {
+    "file": "social-post.png",
+    "language": "en",
+    "category": "social post",
+    "lines": [
+      {
+        "text": "River Club",
+        "quad": [
+          125,
+          68,
+          303,
+          68,
+          303,
+          104,
+          125,
+          104
+        ]
+      },
+      {
+        "text": "Join us at noon!",
+        "quad": [
+          47,
+          179,
+          311,
+          179,
+          311,
+          215,
+          47,
+          215
+        ]
+      }
+    ]
+  },
+  {
+    "file": "book.png",
+    "language": "ja",
+    "category": "book",
+    "lines": [
+      {
+        "text": "第二章",
+        "quad": [
+          50,
+          59,
+          186,
+          59,
+          186,
+          107,
+          50,
+          107
+        ]
+      },
+      {
+        "text": "雨の日に本を読みます。",
+        "quad": [
+          50,
+          149,
+          522,
+          149,
+          522,
+          198,
+          50,
+          198
+        ]
+      }
+    ]
+  },
+  {
+    "file": "invoice.png",
+    "language": "en",
+    "category": "invoice",
+    "lines": [
+      {
+        "text": "Invoice #108",
+        "quad": [
+          50,
+          42,
+          264,
+          42,
+          264,
+          78,
+          50,
+          78
+        ]
+      },
+      {
+        "text": "June 28",
+        "quad": [
+          50,
+          132,
+          188,
+          132,
+          188,
+          168,
+          50,
+          168
+        ]
+      },
+      {
+        "text": "Total: $42.00",
+        "quad": [
+          50,
+          215,
+          270,
+          215,
+          270,
+          256,
+          50,
+          256
+        ]
+      }
+    ]
+  },
+  {
+    "file": "receipt.png",
+    "language": "id",
+    "category": "receipt",
+    "lines": [
+      {
+        "text": "Toko Pagi",
+        "quad": [
+          39,
+          44,
+          229,
+          44,
+          229,
+          87,
+          39,
+          87
+        ]
+      },
+      {
+        "text": "Kopi  2",
+        "quad": [
+          39,
+          123,
+          189,
+          123,
+          189,
+          166,
+          39,
+          166
+        ]
+      },
+      {
+        "text": "Total Rp 18.000",
+        "quad": [
+          39,
+          207,
+          349,
+          207,
+          349,
+          249,
+          39,
+          249
+        ]
+      }
+    ]
+  },
+  {
+    "file": "form.png",
+    "language": "zh-Hans",
+    "category": "form",
+    "lines": [
+      {
+        "text": "姓名",
+        "quad": [
+          72,
+          65,
+          154,
+          65,
+          154,
+          110,
+          72,
+          110
+        ]
+      },
+      {
+        "text": "李明",
+        "quad": [
+          315,
+          65,
+          397,
+          65,
+          397,
+          110,
+          315,
+          110
+        ]
+      },
+      {
+        "text": "城市",
+        "quad": [
+          72,
+          179,
+          154,
+          179,
+          154,
+          225,
+          72,
+          225
+        ]
+      },
+      {
+        "text": "北京",
+        "quad": [
+          315,
+          180,
+          397,
+          180,
+          397,
+          224,
+          315,
+          224
+        ]
+      }
+    ]
+  },
+  {
+    "file": "table.png",
+    "language": "zh-Hant",
+    "category": "table",
+    "lines": [
+      {
+        "text": "品名",
+        "quad": [
+          79,
+          80,
+          161,
+          80,
+          161,
+          122,
+          79,
+          122
+        ]
+      },
+      {
+        "text": "數量",
+        "quad": [
+          407,
+          80,
+          489,
+          80,
+          489,
+          122,
+          407,
+          122
+        ]
+      },
+      {
+        "text": "鉛筆",
+        "quad": [
+          79,
+          194,
+          161,
+          194,
+          161,
+          236,
+          79,
+          236
+        ]
+      },
+      {
+        "text": "12",
+        "quad": [
+          407,
+          196,
+          459,
+          196,
+          459,
+          234,
+          407,
+          234
+        ]
+      }
+    ]
+  },
+  {
+    "file": "vertical-manga.png",
+    "language": "ja",
+    "category": "vertical manga",
+    "lines": [
+      {
+        "text": "大丈夫",
+        "quad": [
+          355,
+          33,
+          417,
+          33,
+          417,
+          200,
+          355,
+          200
+        ]
+      },
+      {
+        "text": "行こう",
+        "quad": [
+          233,
+          55,
+          295,
+          55,
+          295,
+          222,
+          233,
+          222
+        ]
+      }
+    ]
+  },
+  {
+    "file": "comic.png",
+    "language": "en",
+    "category": "comic",
+    "lines": [
+      {
+        "text": "Wait for me!",
+        "quad": [
+          162,
+          126,
+          471,
+          126,
+          471,
+          179,
+          162,
+          179
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pen.png",
+    "language": "en",
+    "category": "pen strokes",
+    "lines": [
+      {
+        "text": "Hurry!",
+        "quad": [
+          66,
+          70,
+          576,
+          70,
+          576,
+          264,
+          66,
+          264
+        ]
+      }
+    ]
+  },
+  {
+    "file": "blank.webp",
+    "language": "none",
+    "category": "blank",
+    "lines": []
+  },
+  {
+    "file": "handwriting.png",
+    "language": "en",
+    "category": "handwriting",
+    "lines": [
+      {
+        "text": "The quick brown fox",
+        "quad": [
+          58,
+          46,
+          598,
+          46,
+          598,
+          112,
+          58,
+          112
+        ]
+      },
+      {
+        "text": "jumps over the lazy",
+        "quad": [
+          78,
+          110,
+          577,
+          110,
+          577,
+          189,
+          78,
+          189
+        ]
+      },
+      {
+        "text": "dog.",
+        "quad": [
+          250,
+          176,
+          365,
+          176,
+          365,
+          243,
+          250,
+          243
+        ]
+      },
+      {
+        "text": "0123456789",
+        "quad": [
+          134,
+          256,
+          473,
+          256,
+          473,
+          305,
+          134,
+          305
+        ]
+      },
+      {
+        "text": "The quick brown fox",
+        "quad": [
+          42,
+          354,
+          580,
+          354,
+          580,
+          419,
+          42,
+          419
+        ]
+      },
+      {
+        "text": "jumps over the lazy dog.",
+        "quad": [
+          52,
+          416,
+          657,
+          416,
+          657,
+          485,
+          52,
+          485
+        ]
+      },
+      {
+        "text": "0123456789",
+        "quad": [
+          180,
+          491,
+          498,
+          491,
+          498,
+          546,
+          180,
+          546
+        ]
+      }
+    ]
+  },
+  {
+    "file": "photo.png",
+    "language": "en",
+    "category": "photo",
+    "lines": [
+      {
+        "text": "STOP",
+        "quad": [
+          159,
+          194,
+          383,
+          194,
+          383,
+          309,
+          159,
+          309
+        ]
+      },
+      {
+        "text": "4-WAY",
+        "quad": [
+          219,
+          396,
+          310,
+          396,
+          310,
+          438,
+          219,
+          438
+        ]
+      }
+    ]
+  },
+  {
+    "file": "broken.png",
+    "language": "none",
+    "category": "broken",
+    "lines": []
+  }
+]

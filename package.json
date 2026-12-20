@@ -1,0 +1,29 @@
+{
+  "name": "ocr-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "build": "vite build && node scripts/build-cache.mjs",
+    "models": "node scripts/prepare-models.mjs",
+    "unit": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@paddleocr/paddleocr-js": "0.4.2",
+    "js-yaml": "4.3.3",
+    "onnxruntime-web": "1.24.3",
+    "svelte": "5.62.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@types/node": "26.6.12",
+    "svelte-check": "4.8.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

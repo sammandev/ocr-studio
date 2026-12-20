@@ -1,0 +1,17 @@
+node_modules/
+dist/
+public/ocr/
+.models/
+.tools/
+private/
+test-results/
+playwright-report/
+*.onnx
+*.tar
+*.log
+.superpowers/
+.env
+.env.*
+.dev.vars*
+.cloudflare/
+.wrangler/

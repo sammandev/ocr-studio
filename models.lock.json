@@ -1,0 +1,87 @@
+{
+  "sdk": {
+    "version": "0.4.2",
+    "url": "https://registry.npmjs.org/@paddleocr/paddleocr-js/-/paddleocr-js-0.4.2.tgz",
+    "revision": "e5046169b225bcdfbe25d45b4e809ff0f1a69c2c",
+    "license": "Apache-2.0",
+    "entry": {"file":"index.mjs","bytes":81588,"sha256":"8610d82fdc539e48fa0147763be4b676c699d646a8db75fbceb627d9d37deb94"},
+    "worker": {"file":"assets/worker-entry-C9UNuyOJ.js","bytes":11341486,"sha256":"477db3f009c118823a5f9ebe15f1e96c1c464165715ba28a9884290f61addf52"}
+  },
+  "ort": {
+    "version": "1.24.3",
+    "url": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.24.3.tgz",
+    "license": "MIT",
+    "files": [
+      {"file":"ort-wasm-simd-threaded.jsep.mjs","bytes":46595,"sha256":"9a99acd12acc495184c9ea4d458ac9424f8180aacfbc7b8371ed64f9351e4a81"},
+      {"file":"ort-wasm-simd-threaded.jsep.wasm","bytes":25014754,"sha256":"2e0a3d0e3f6b7c13ecfaba38c13691fd19c9ed470e72f9d7d8416ca59ab6dbcd"}
+    ]
+  },
+  "small": {
+    "version": "PP-OCRv6_small-d218f6fb-d267ab07",
+    "detector": {
+      "name": "PP-OCRv6_small_det",
+      "url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_small_det_onnx_infer.tar",
+      "license": "Apache-2.0",
+      "card": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det_onnx/blob/28fe5895c24fd108c19eb3e8479f4ab385fbfc62/README.md",
+      "bytes": 9891840,
+      "sha256": "d218f6fbf0f1c23d2161bd6ac7f5eaa6104fa89955c09290497e31008e2618e4",
+      "onnx": {"offset":1024,"bytes":9880512,"sha256":"d73e0058b7a8086bbd57f3d10b8bcd4ff95363f67e06e2762b5e814fe9c9410e"},
+      "config": {"offset":9882112,"bytes":885,"sha256":"193f435274bf9f0b5f71a929bbfbcf148282df7e633b34e7c373e8f44741b516"},
+      "parts": [
+        {"file":"det-d218f6fb.0","bytes":9891840,"sha256":"d218f6fbf0f1c23d2161bd6ac7f5eaa6104fa89955c09290497e31008e2618e4"}
+      ]
+    },
+    "recognizer": {
+      "name": "PP-OCRv6_small_rec",
+      "url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_small_rec_onnx_infer.tar",
+      "license": "Apache-2.0",
+      "card": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx/blob/b8f84f0b80c529de40b4fbb3544b84fa7233a513/README.md",
+      "bytes": 21319680,
+      "sha256": "d267ab077a44a0eedb1ea8f8c542d263f211de8e9d7a029bf9fcfff7e5a88fb1",
+      "onnx": {"offset":1024,"bytes":21159378,"sha256":"5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"},
+      "config": {"offset":21160960,"bytes":150579,"sha256":"ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1"},
+      "dictionary": {"offset":21161681,"bytes":149858,"sha256":"d98fe0d7b9e2b25bbe4d162e4d6a8b58d9fc12c04294e71a6007dbc388686129","characters":18708,"classes":18710},
+      "parts": [
+        {"file":"rec-d267ab07.0","bytes":16777216,"sha256":"bd861c56200418d2a8073168a981b640b34fa9117280482e321008edbb5bf828"},
+        {"file":"rec-d267ab07.1","bytes":4542464,"sha256":"016f8836247156e40fde5f64b7f977d1ff6defddef372a0929380c397677d2c7"}
+      ]
+    }
+  },
+  "medium": {
+    "version": "PP-OCRv6_medium-c5adb0b1-d8cc46c7",
+    "detector": {
+      "name": "PP-OCRv6_medium_det",
+      "url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_medium_det_onnx_infer.tar",
+      "license": "Apache-2.0",
+      "card": "https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_det_onnx/blob/61323801669c338b7891481ec7bac61ce31b576a/README.md",
+      "bytes": 62044160,
+      "sha256": "c5adb0b15de1b1838934eba1dd72e7529e7d80132216c6ee6d26eba6fa054fcf",
+      "onnx": {"offset":1024,"bytes":62032837,"sha256":"eb13b44b25bb36f89528b68720af8a61d9cf381176107f465db1757b65d086e1"},
+      "config": {"offset":62034432,"bytes":886,"sha256":"7298d5ead546584af2504d03355f881ac7a7bc0eb1e282d3e159277c1d0af871"},
+      "parts": [
+        {"file":"det-c5adb0b1.0","bytes":16777216,"sha256":"62317ec95e00973b71d0d99f57736be362193d5d0142ebc9a8d84cd9d7501b3d"},
+        {"file":"det-c5adb0b1.1","bytes":16777216,"sha256":"673e7d29abcd323b98aa044d06d4ed4c66836ccbac49c67a9b4186dc43f5d1ec"},
+        {"file":"det-c5adb0b1.2","bytes":16777216,"sha256":"74db518348b9d3f90a5fa798870db0e07970c740c6fa5a25f8c8fde5939d44ca"},
+        {"file":"det-c5adb0b1.3","bytes":11712512,"sha256":"410b1b29dd9f0b1358fb0de9cfa2a15d6a0cef89be7f16a0b72006191de1de57"}
+      ]
+    },
+    "recognizer": {
+      "name": "PP-OCRv6_medium_rec",
+      "url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_medium_rec_onnx_infer.tar",
+      "license": "Apache-2.0",
+      "card": "https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec_onnx/blob/50c7eacafc52fa7bcf4194e8cd08e46f8558504b/README.md",
+      "bytes": 76718080,
+      "sha256": "d8cc46c7163c83a151aef8fce5856b965860df90a875029216d605b0f607eaec",
+      "onnx": {"offset":1024,"bytes":76554979,"sha256":"9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba"},
+      "config": {"offset":76556800,"bytes":150580,"sha256":"991b700facf5b50a7de193468207d5f4255b538dde0d312ae3b7c7a9b6873129"},
+      "dictionary": {"offset":76557522,"bytes":149858,"sha256":"d98fe0d7b9e2b25bbe4d162e4d6a8b58d9fc12c04294e71a6007dbc388686129","characters":18708,"classes":18710},
+      "parts": [
+        {"file":"rec-d8cc46c7.0","bytes":16777216,"sha256":"d09bd41521460eb12167364c2c7ea32afe9e0353088f6678a04b31abb1c6a7f8"},
+        {"file":"rec-d8cc46c7.1","bytes":16777216,"sha256":"54caad01ea778606dff5c7e0ad6241680c26ddca3285c76741f7ff02548b35de"},
+        {"file":"rec-d8cc46c7.2","bytes":16777216,"sha256":"3c9eb2fab094cb13a13df5b618c69c2656f9baaffbfe2257b42f225025ada5eb"},
+        {"file":"rec-d8cc46c7.3","bytes":16777216,"sha256":"d39e9241c01010df41047cf9c93cba88252e040bebc3290ff6bd5dece3ec5039"},
+        {"file":"rec-d8cc46c7.4","bytes":9609216,"sha256":"a1f2e979e990ed8e81731c69fa14379c30be5b18461b4d8a799d76fe8681f4ab"}
+      ]
+    }
+  }
+}
