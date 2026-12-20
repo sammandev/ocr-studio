@@ -84,6 +84,12 @@ profile. If files are missing, reconnect or restart preview at that URL,
 check browser storage space and permissions, then choose **Retry offline
 download**. Clearing site data removes both offline files and history.
 
+The app checks for updates when the tab opens or regains focus or connectivity.
+An idle tab reloads itself to the latest version. While a batch is open or
+busy, an Update available notice appears instead and nothing reloads until you
+choose **Update now**. Saved text, edits, history, models and offline files
+carry over. If a tab still shows an older version without this feature, finish your work and reload once the download completes. You do not need to clear site data.
+
 ## Model sources and evaluation
 
 The app uses PP-OCRv6 Small only. `npm run models -- --medium` prepares

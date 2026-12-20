@@ -251,3 +251,6 @@ pre { overflow-wrap: anywhere; white-space: pre-wrap; background: var(--wash); m
   .utility span { padding-right: 5px }
   .utility { gap: 0 }
 }
+
+.update-notice { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 12px 16px; margin-bottom: 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--wash); color: var(--pine) }
+.update-notice button { margin-left: auto }

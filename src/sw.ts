@@ -57,36 +57,67 @@ sw.addEventListener('install', event => {
         if (await checkModels() !== 'ready') throw new Error('Incomplete model update')
       }
     }
+    // Every integrity check passed: activate without stranding open tabs on
+    // the old version. Pages decide themselves whether reloading is safe.
+    await sw.skipWaiting()
   })())
 })
 
-// No skipWaiting: let existing tabs finish on their own version.
+// Delete obsolete caches only when one current-version window remains, so
+// older open tabs keep their lazy chunks and never lose offline files.
+async function cleanup(sourceId: string) {
+  const keys = await caches.keys()
+  const windows = await sw.clients.matchAll({ type: 'window', includeUncontrolled: true })
+  if (windows.length !== 1 || windows[0].id !== sourceId || sw.registration.installing || sw.registration.waiting || sw.registration.active?.state !== 'activated') return
+  for (const key of keys) {
+    if (key.startsWith(prefix) && key !== release) await caches.delete(key)
+    if (key.startsWith(modelPrefix) && key !== modelCache) await caches.delete(key)
+  }
+}
+
 sw.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    await sw.clients.claim()
-    for (const key of await caches.keys()) {
-      if (key.startsWith(prefix) && key !== release) await caches.delete(key)
-      if (key.startsWith(modelPrefix) && key !== modelCache) await caches.delete(key)
-    }
-  })())
+  event.waitUntil(sw.clients.claim())
 })
 
 sw.addEventListener('fetch', event => {
   const request = event.request
   const url = new URL(request.url)
+  if (request.method !== 'GET' || url.origin !== sw.location.origin || url.search) return
   const path = url.pathname === '/index.html' ? '/' : url.pathname
-  if (request.method !== 'GET' || url.origin !== sw.location.origin || url.search || !Object.hasOwn(shell, path)) return
-  event.respondWith(caches.open(release).catch(() => undefined).then(cache => asset(cache, path, true)))
+  if (Object.hasOwn(shell, path)) {
+    event.respondWith(caches.open(release).catch(() => undefined).then(cache => asset(cache, path, true)))
+    return
+  }
+  // Hashed lazy chunks are immutable, so an older open tab may still use
+  // copies from its own shell when this release no longer carries them.
+  if (!path.startsWith('/assets/')) return
+  event.respondWith((async () => {
+    for (const key of await caches.keys()) {
+      if (!key.startsWith(prefix) || key === release) continue
+      const hit = await (await caches.open(key)).match(path)
+      if (hit) return hit
+    }
+    return fetch(request)
+  })())
 })
 
 sw.addEventListener('message', event => {
   const port = event.ports[0]
   if (!port) return
-  if (!Object.hasOwn(shell, event.data?.entry)) return port.postMessage('incomplete')
+  const source = event.source
+  const sourceId = source && 'id' in source ? source.id : ''
+  const current = event.data?.revision === __RELEASE__
   event.waitUntil((async () => {
+    // A page built for another release must decide for itself whether to
+    // reload. Never navigate or clear anything from here. Legacy pages
+    // without a revision fall through to the entry check they understand.
+    if (event.data?.revision && event.data.revision !== __RELEASE__) return port.postMessage('update')
+    if (!Object.hasOwn(shell, event.data?.entry)) return port.postMessage('incomplete')
     try {
       await checkShell(event.data.repair === true)
       port.postMessage(await checkModels())
+      // Cleanup must never turn a ready reply into a failure report.
+      if (current && sourceId) await cleanup(sourceId).catch(() => {})
     } catch {
       port.postMessage('incomplete')
     }

@@ -18,7 +18,7 @@
   import './app.css'
 
   let { checkOffline }: {
-    checkOffline: (repair?: boolean) => Promise<'ready' | 'cold' | 'incomplete'>
+    checkOffline: (repair?: boolean) => Promise<'ready' | 'cold' | 'incomplete' | 'update'>
   } = $props()
   let input: HTMLInputElement
   let attachment: HTMLInputElement
@@ -55,6 +55,7 @@
   let inFlight = $state(false)
   let destroyed = false
   let availability = $state<'ready' | 'cold' | 'incomplete'>('cold')
+  let updateAvailable = $state(false)
   let checking = $state(false)
   let checkId = 0
 
@@ -66,7 +67,17 @@
       if (repair) await loadAssets('small', () => {})
       const result = await checkOffline(repair)
       if (id !== checkId) return
-      availability = result === 'cold' && (engine || repair || availability === 'ready') ? 'incomplete' : result
+      // A release mismatch is not an offline failure: keep the last known
+      // offline status and let the update notice speak for itself.
+      if (result === 'update') {
+        updateAvailable = true
+        autoUpdate()
+      } else {
+        // Only a confirmed matching release clears the notice, so a rollback
+        // re-enables the current version while transient failures keep it.
+        if (result === 'ready' || result === 'cold') updateAvailable = false
+        availability = result === 'cold' && (engine || repair || availability === 'ready') ? 'incomplete' : result
+      }
     } catch {
       if (id === checkId) availability = 'incomplete'
     } finally {
@@ -74,7 +85,21 @@
     }
   }
 
-  onMount(() => { void refreshOffline() })
+  onMount(() => {
+    void refreshOffline()
+    // A worker update taking over is the primary update signal. The page
+    // then asks the new controller whether its release still matches.
+    let workers: ServiceWorkerContainer | undefined
+    try {
+      workers = navigator.serviceWorker
+    } catch {
+      workers = undefined
+    }
+    if (!workers || !import.meta.env.PROD) return
+    const changed = () => { void refreshOffline() }
+    workers.addEventListener('controllerchange', changed)
+    return () => workers.removeEventListener('controllerchange', changed)
+  })
 
   // Initialization precedes queue.start(), so download errors leave all files queued.
   const worker: Engine = {
@@ -256,6 +281,27 @@
   }
 
   const busy = $derived(loading || running || inFlight)
+  const updateBlocked = $derived(busy || queued || !!saving || saveFailed || cleared)
+
+  function applyUpdate() {
+    if (updateBlocked || document.querySelector('dialog[open]')) return
+    if (items.length && !confirm('Reload OCR Studio? Restore your saved text in History and reattach images for previews.')) return
+    location.replace('/')
+  }
+
+  // Only an untouched idle tab may reload itself. An open batch, an open
+  // dialog or an import in flight always waits for the Update now button.
+  let choosing = $state(false)
+  function choose() {
+    choosing = true
+    input.click()
+  }
+  function autoUpdate() {
+    if (!updateAvailable || updateBlocked || items.length) return
+    if (choosing || document.querySelector('dialog[open], .sample:disabled, .drop.dragging')) return
+    location.replace('/')
+  }
+
   const status = $derived.by(() => {
     if (!queued && !running) return counts.cancelled || counts['needs-file'] ? 'Partial' : 'Complete'
     if (paused) return running ? 'Pausing after this image' : 'Paused'
@@ -301,11 +347,25 @@
 </dialog>
 
 <input hidden type="file" multiple aria-label="Add images" accept="image/png,image/jpeg,image/webp"
-  bind:this={input} onchange={() => { add(Array.from(input.files ?? [])); input.value = '' }}/>
+  bind:this={input} onchange={() => { choosing = false; add(Array.from(input.files ?? [])); input.value = '' }}
+  oncancel={() => choosing = false}/>
 <input hidden type="file" aria-label="Select original" accept="image/png,image/jpeg,image/webp"
   bind:this={attachment} onchange={reattach}/>
 <div class={['workspace', { batch: items.length > 0 }]}>
-  {#if availability === 'incomplete' && !loading}
+  {#if updateAvailable}
+    <p class="update-notice" aria-live="polite">
+      <strong>Update available</strong>
+      {#if saveFailed || cleared}
+        Export or copy your text first, then start a new batch before updating.
+      {:else if queued}
+        Finish or cancel the queued images before updating.
+      {:else if busy || saving}
+        Wait for the current work to finish before updating.
+      {/if}
+      <button disabled={updateBlocked} onclick={applyUpdate}>Update now</button>
+    </p>
+  {/if}
+  {#if availability === 'incomplete' && !loading && !updateAvailable}
     <p>Offline files unavailable. Check your connection and browser storage.
       <button class="plain" disabled={checking} onclick={() => refreshOffline(true)}>Retry offline download</button>
     </p>
@@ -315,7 +375,7 @@
   {/if}
   {#if importError}<p role="alert">{importError}</p>{/if}
   {#if !items.length}
-    <Import choose={() => input.click()} {add}/>
+    <Import {choose} {add}/>
     <p class="retention">Filenames, text and edits stay in this browser until cleared in History. Images aren’t saved.</p>
   {:else}
     <div class="split title">
@@ -323,7 +383,7 @@
       <button class="plain" disabled={busy} onclick={() => { if (leaveBatch()) replaceBatch() }}>New batch</button>
       <div class="actions">
         <small class="paste-hint">Paste <kbd>Ctrl + V</kbd></small>
-        <button disabled={busy} onclick={() => input.click()}><Icon name="plus"/> Add more</button>
+        <button disabled={busy} onclick={choose}><Icon name="plus"/> Add more</button>
         <ImageLink {add} disabled={busy}/>
       </div>
     </div>
